@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ZRDSTATS.Core/ZRDSTATS.Core.csproj" />
+  <Project Path="src/ZRDSTATS.Cli/ZRDSTATS.Cli.csproj" />
+</Solution>

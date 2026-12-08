@@ -1,0 +1,16 @@
+# Interior flooding behind a levee with a 3-pump station (annual probabilities, illustrative only)
+# The first gate is the top event.
+
+FLOOD_INTERIOR = OR(LEVEE_BREACH, PUMPING_FAILS)
+LEVEE_BREACH   = OR(OVERTOP, SEEPAGE_PIPING)
+PUMPING_FAILS  = AND(GATES_CLOSED, PUMPS_DOWN)
+PUMPS_DOWN     = OR(POWER_LOSS, TWO_OF_THREE)
+TWO_OF_THREE   = ATLEAST(2, PUMP_A, PUMP_B, PUMP_C)
+
+OVERTOP         p=0.01    "River stage exceeds levee crest"
+SEEPAGE_PIPING  p=0.002   "Through/under-seepage progresses to breach"
+GATES_CLOSED    p=0.2     "Gravity outlets closed by high river stage"
+POWER_LOSS      p=0.05    "Utility power lost and generator fails"
+PUMP_A          p=0.08    "Pump A fails to start or run"
+PUMP_B          p=0.08    "Pump B fails to start or run"
+PUMP_C          p=0.08    "Pump C fails to start or run"
